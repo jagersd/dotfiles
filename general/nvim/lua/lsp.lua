@@ -24,7 +24,7 @@ vim.api.nvim_create_user_command('CodeLensToggle', function()
     vim.notify(('code lens: %s'):format(enabled and 'on' or 'off'))
 end, { desc = 'Toggle LSP code lens' })
 
-vim.lsp.enable({
+local servers = {
     'bashls',
     'basedpyright',
     'cssls',
@@ -35,4 +35,10 @@ vim.lsp.enable({
     'rust_analyzer',
     'terraformls',
     'ts_ls',
-})
+}
+
+if vim.fn.executable('nixd') == 1 then
+    table.insert(servers, 'nixd')
+end
+
+vim.lsp.enable(servers)
